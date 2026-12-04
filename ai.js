@@ -1,6 +1,6 @@
 (function () {
-    const API_KEY = window.voyagegeminiapikey || "";
-    const MODEL = window.VOYAGE_GEMINI_MODEL || "gemini-2.5-flash-lite";
+    const API_KEY = window.VOYAGE_GEMINI_API_KEY || "";
+    const MODEL = window.VOYAGE_GEMINI_MODEL || "gemini-3.1-flash-lite";
     const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
     const SYSTEM_PROMPT = `
@@ -77,7 +77,7 @@ Do not claim that live prices, availability, or weather were checked unless live
 
         try {
             if (!API_KEY) {
-                throw new Error("Gemini API key is not configured. Add it to window.voyagegeminiapikey in config.js.");
+                throw new Error("Gemini API key is not configured. Add it to window.VOYAGE_GEMINI_API_KEY in config.js.");
             }
 
             const response = await fetch(API_URL, {

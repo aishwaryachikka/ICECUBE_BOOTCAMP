@@ -11,7 +11,7 @@ const VoyageAPI = (() => {
     const geocodeCache = new Map();
 
     function getOpenTripMapKey() {
-        return typeof windowVOYAGE_OTM_API_KEY === "string"
+        return typeof window.VOYAGE_OTM_API_KEY === "string"
             ? windowVOYAGE_OTM_API_KEY.trim()
             : "";
     }
@@ -128,7 +128,7 @@ const VoyageAPI = (() => {
     async function fetchPlaces(lat, lon, radius = 20000) {
         const apiKey = getOpenTripMapKey();
         if (!apiKey) {
-            throw new Error("No OpenTripMap API key configured. Set windowVOYAGE_OTM_API_KEY in config.js to enable live attraction lookups.");
+            throw new Error("No OpenTripMap API key configured. Set window.VOYAGE_OTM_API_KEY in config.js to enable live attraction lookups.");
         }
         if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
             throw new Error("Valid coordinates are required for attraction lookup.");

@@ -57,8 +57,8 @@ The app's core screens and local demo Trip Rooms work without API keys. Some liv
 The HTML loads `config.js`, which is intentionally excluded from Git. To enable key-based integrations in your own copy, create a local `config.js` with your own provider credentials, for example:
 
 ```js
-window.VOYAGE_OTM_API_KEY = "YOUR_OPENTRIPMAP_API_KEY";
-window.VOYAGE_GEMINI_API_KEY = "YOUR_GEMINI_API_KEY";
+window.voyageotmapikey = "YOUR_OPENTRIPMAP_API_KEY";
+window.voyagegeminiapikey = "YOUR_GEMINI_API_KEY";
 window.VOYAGE_GEMINI_MODEL = "gemini-2.5-flash-lite";
 
 // Optional: Firebase project settings for Realtime Database sync.

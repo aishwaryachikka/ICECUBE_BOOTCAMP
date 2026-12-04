@@ -2960,7 +2960,7 @@
         // CONFIGURATION (NO HARDCODED SECRET KEYS)
         // ==========================================
 
-        const API_KEY = window.VOYAGE_OTM_API_KEY || "";
+        const API_KEY = window.voyageotmapikey || "";
         const OTM = "https://api.opentripmap.com/0.1/en/places";
 
         const destinations = [
@@ -3699,7 +3699,7 @@
 
         async function fetchPlaces(destination, radius = 20000) {
             if (!API_KEY) {
-                throw new Error("No OpenTripMap API key configured. Set window.VOYAGE_OTM_API_KEY in config.js to enable live attraction lookups.");
+                throw new Error("No OpenTripMap API key configured. Set window.voyageotmapikey in config.js to enable live attraction lookups.");
             }
             const url = `${OTM}/radius?radius=${radius}&lon=${destination.lon}&lat=${destination.lat}&limit=24&rate=2&format=json&apikey=${encodeURIComponent(API_KEY)}`;
             const response = await fetch(url);
